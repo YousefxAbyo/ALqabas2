@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Al-Qabas Private School for Boys</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --ink:#084a82; --muted:#3f6483; --blue:#084a82;
+  --night:#084a82; --on-night:#ffffff; --flame:#f8b727; --flame-deep:#8a5a00; --line:#d3dfe9;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+html{height:100%;background:#fff;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:18px;line-height:1.85}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"El Messiri","Tajawal",sans-serif;color:var(--blue);line-height:1.25;margin:0}
+
+.topbar{border-bottom:1px solid var(--line)}
+.lang{margin-inline-start:auto;font:inherit;font-weight:700;cursor:pointer;background:var(--bg);color:var(--blue);border:2px solid var(--blue);border-radius:999px;padding:6px 18px}
+.lang:hover{background:var(--flame);border-color:var(--flame)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.soc{width:42px;height:42px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.soc:hover{background:var(--flame);border-color:var(--flame)}
+.soc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.en{font-family:"El Messiri","Tajawal",sans-serif;font-size:clamp(26px,6vw,38px);font-weight:700;color:var(--blue);margin-inline-start:8px;line-height:1.2}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font-family:"El Messiri",sans-serif;color:var(--blue);font-weight:700;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:8px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+
+.hero{background:var(--bg);color:var(--ink);padding:72px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(64px,13vw,132px);font-weight:700;letter-spacing:0}
+.hero p{max-width:30em;font-size:21px;color:var(--muted);margin:16px 0 28px}
+.btn{display:inline-block;background:var(--flame);color:#084a82;font-weight:700;text-decoration:none;padding:12px 26px;border-radius:999px}
+.btn:hover{background:#ffc84d}
+.logo-card{background:#fff;border-radius:28px;padding:14px;max-width:280px;justify-self:center;box-shadow:0 0 0 6px rgba(248,183,39,.9)}
+.logo-card img{display:block;width:100%;height:auto;border-radius:16px}
+.brand img{width:44px;height:44px;border-radius:8px;background:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+section{padding:72px 0}
+section h2{font-size:clamp(30px,5vw,42px);margin-bottom:12px}
+.lead{max-width:36em;color:var(--muted);margin:0 0 36px}
+
+.stages{display:grid;grid-template-columns:repeat(2,1fr);border-top:3px solid var(--flame)}
+.stage{padding:24px 0 8px;padding-inline-end:24px}
+.stage+.stage{border-inline-start:1px solid var(--line);padding-inline-start:24px}
+.stage h3{font-size:26px;margin-bottom:4px}
+.stage p{color:var(--muted);margin:8px 0}
+
+.alt{border-block:1px solid var(--line)}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;margin:0;padding:0;list-style:none}
+.points li{padding:16px 0;border-bottom:1px solid var(--line)}
+.points b{display:block;color:var(--blue);font-family:"El Messiri",sans-serif;font-size:22px}
+.points span{color:var(--muted)}
+
+.map{margin-top:28px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.map iframe{display:block;width:100%;height:380px;border:0}
+
+[hidden]{display:none!important}
+.muted{color:var(--muted)}
+.news-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.news-item h3{font-size:22px}
+.news-item time{font-size:14px;color:var(--muted)}
+.news-item p{margin:6px 0 0;white-space:pre-line}
+.news-item button,.admin button{font:inherit;cursor:pointer}
+.del{background:none;border:0;color:#a33;padding:4px 0}
+.admin{border:2px dashed var(--flame);padding:18px;margin-bottom:24px;display:grid;gap:10px}
+.admin input,.admin textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--blue);border-radius:8px;padding:10px;width:100%}
+.admin button{justify-self:start;background:var(--flame);color:var(--blue);border:0;border-radius:999px;padding:10px 24px;font-weight:700}
+.admin button:disabled{opacity:.5}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-family:"El Messiri","Tajawal",sans-serif;font-size:21px;color:var(--blue);font-weight:600}
+details p{margin:8px 0 0;color:var(--muted)}
+.hero .wrap>div:first-child{animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero .wrap>div:first-child{animation:none}}
+footer{border-top:3px solid var(--flame);color:var(--muted);padding:28px 0;font-size:15px}
+
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .logo-card{max-width:170px;order:-1;justify-self:start}
+  .stages{grid-template-columns:1fr}
+  .stage,.stage+.stage{padding:20px 0;border-inline-start:0;border-top:1px solid var(--line)}
+  .points{grid-template-columns:1fr}
+  nav{gap:14px;font-size:16px}
+  .brand span{display:none}
+  .map iframe{height:300px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="soc" href="https://t.me/+07gb7llqpZViMjM0" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.5 10.8l5.3 2 2 6.2 3-3.4 5 3.9z"/><path d="M7.8 12.8 21.5 3.5 10.2 15"/></svg>
+    </a>
+    <a class="soc" href="https://www.instagram.com/school_qabas/?hl=ar" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6"/></svg>
+    </a>
+    <span class="en" dir="ltr">ALqabas school</span>
+    <button class="lang" id="langBtn" type="button" lang="ar">العربية</button>
+  </div>
+</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Al-Qabas">
+      <img src="470902800_945624744329655_572887282865140259ضشلاشس_n.jpg" alt="Al-Qabas Private School logo">
+      <span><x-t data-ar="القبس الأهلية" data-en="Al-Qabas Private School">Al-Qabas Private School</x-t></span>
+    </a>
+    <nav aria-label="Navigation">
+      <a href="#stages"><x-t data-ar="المراحل" data-en="Stages">Stages</x-t></a>
+      <a href="#why"><x-t data-ar="لماذا القبس" data-en="Why Al-Qabas">Why Al-Qabas</x-t></a>
+      <a href="#news"><x-t data-ar="الأخبار" data-en="News">News</x-t></a>
+      <a href="#contact"><x-t data-ar="موقعنا" data-en="Find us">Find us</x-t></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1><x-t data-ar="القبس" data-en="Al-Qabas">Al-Qabas</x-t></h1>
+        <p><x-t data-ar="مدرسة القبس الأهلية للبنين، للمرحلتين المتوسطة والثانوية. نُشعل الفضول عند كل طالب ونبقيه مضيئًا طوال رحلته." data-en="Al-Qabas Private School for boys, for the middle and secondary stages. We spark every student's curiosity and keep it lit throughout the journey.">Al-Qabas Private School for boys, for the middle and secondary stages. We spark every student's curiosity and keep it lit throughout the journey.</x-t></p>
+        <a class="btn" href="#contact"><x-t data-ar="زورونا" data-en="Visit us">Visit us</x-t></a>
+      </div>
+      <div class="logo-card"><img src="470902800_945624744329655_572887282865140259ضشلاشس_n.jpg" alt="Al-Qabas Private School logo"></div>
+    </div>
+  </div>
+
+  <section id="stages">
+    <div class="wrap">
+      <h2><x-t data-ar="المراحل الدراسية" data-en="Academic stages">Academic stages</x-t></h2>
+      <p class="lead"><x-t data-ar="مرحلتان متصلتان، الثانية تبني على الأولى." data-en="Two connected stages, each building on the last.">Two connected stages, each building on the last.</x-t></p>
+      <div class="stages">
+        <div class="stage"><h3><x-t data-ar="المرحلة المتوسطة" data-en="Middle stage">Middle stage</x-t></h3><p><x-t data-ar="تأسيس قوي في اللغات والرياضيات والعلوم، وبناء عادات المذاكرة والانضباط." data-en="A strong foundation in languages, math and science, plus good study habits and discipline.">A strong foundation in languages, math and science, plus good study habits and discipline.</x-t></p></div>
+        <div class="stage"><h3><x-t data-ar="المرحلة الثانوية" data-en="Secondary stage">Secondary stage</x-t></h3><p><x-t data-ar="تحضير للجامعة، ومتابعة أكاديمية وإرشاد لكل طالب في اختيار مساره." data-en="University preparation, academic follow-up and guidance for every student in choosing a path.">University preparation, academic follow-up and guidance for every student in choosing a path.</x-t></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="alt">
+    <div class="wrap">
+      <h2><x-t data-ar="لماذا القبس" data-en="Why Al-Qabas">Why Al-Qabas</x-t></h2>
+      <p class="lead"><x-t data-ar="أربعة أشياء نلتزم بها كل يوم." data-en="Four things we commit to every day.">Four things we commit to every day.</x-t></p>
+      <ul class="points">
+        <li><b><x-t data-ar="فصول صغيرة" data-en="Small classes">Small classes</x-t></b><span><x-t data-ar="المعلم يعرف كل طالب باسمه ومستواه." data-en="Teachers know every student by name and level.">Teachers know every student by name and level.</x-t></span></li>
+        <li><b><x-t data-ar="تعلّم بالتجربة" data-en="Learning by doing">Learning by doing</x-t></b><span><x-t data-ar="معامل ومشروعات تربط الدرس بالحياة." data-en="Labs and projects that connect lessons to life.">Labs and projects that connect lessons to life.</x-t></span></li>
+        <li><b><x-t data-ar="متابعة مع الأسرة" data-en="Family follow-up">Family follow-up</x-t></b><span><x-t data-ar="تقرير دوري واضح عن تقدم ابنك أو ابنتك." data-en="A clear periodic report on your child's progress.">A clear periodic report on your child's progress.</x-t></span></li>
+        <li><b><x-t data-ar="قيم وسلوك" data-en="Values and conduct">Values and conduct</x-t></b><span><x-t data-ar="احترام وصدق ومسؤولية، جزء من اليوم الدراسي." data-en="Respect, honesty and responsibility, part of every school day.">Respect, honesty and responsibility, part of every school day.</x-t></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <h2><x-t data-ar="آخر الأخبار" data-en="Latest news">Latest news</x-t></h2>
+      <p class="lead"><x-t data-ar="إعلانات وأنشطة المدرسة أولًا بأول." data-en="School announcements and activities as they happen.">School announcements and activities as they happen.</x-t></p>
+      <form class="admin" id="newsAdmin" hidden>
+        <strong><x-t data-ar="إضافة خبر جديد" data-en="Add a news item">Add a news item</x-t></strong>
+        <input id="nTitle" placeholder="News title" maxlength="120" required>
+        <textarea id="nBody" rows="3" placeholder="News details" maxlength="1000" required></textarea>
+        <button type="submit"><x-t data-ar="نشر الخبر" data-en="Post news">Post news</x-t></button>
+      </form>
+      <div id="newsList" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <h2><x-t data-ar="أسئلة شائعة" data-en="Frequently asked questions">Frequently asked questions</x-t></h2>
+      <details><summary><x-t data-ar="ما المراحل المتاحة؟" data-en="Which stages are offered?">Which stages are offered?</x-t></summary><p><x-t data-ar="المرحلتان المتوسطة والثانوية للبنين." data-en="The middle and secondary stages, for boys.">The middle and secondary stages, for boys.</x-t></p></details>
+      <details><summary><x-t data-ar="كيف أقدّم لابني؟" data-en="How do I apply for my son?">How do I apply for my son?</x-t></summary><p><x-t data-ar="تواصل معنا عبر تليجرام أو انستجرام (أعلى الصفحة) أو زورونا في المدرسة وسنشرح لك خطوات التقديم." data-en="Contact us on Telegram or Instagram (top of the page) or visit the school, and we'll explain the application steps.">Contact us on Telegram or Instagram (top of the page) or visit the school, and we'll explain the application steps.</x-t></p></details>
+      <details><summary><x-t data-ar="كيف أتابع مستوى ابني؟" data-en="How do I follow my son's progress?">How do I follow my son's progress?</x-t></summary><p><x-t data-ar="نرسل لولي الأمر تقريرًا دوريًا واضحًا عن تقدم الطالب." data-en="We send parents a clear periodic report on the student's progress.">We send parents a clear periodic report on the student's progress.</x-t></p></details>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2><x-t data-ar="موقعنا" data-en="Find us">Find us</x-t></h2>
+      <p class="lead"><x-t data-ar="زورونا للاستفسار عن التقديم." data-en="Visit us to ask about applying.">Visit us to ask about applying.</x-t></p>
+      <a class="btn" href="https://www.google.com/maps/place/%D9%85%D8%AF%D8%B1%D8%B3%D8%A9+%D8%A7%D9%84%D9%82%D8%A8%D8%B3+%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A%D8%A9%E2%80%AD/@29.3300595,48.0172584,17z/data=!4m6!3m5!1s0x3fcf9c8996a8edaf:0x64eac75b27261da6!8m2!3d29.3300595!4d48.0150697!16s%2Fg%2F11bzsch234?entry=ttu&amp;g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer"><x-t data-ar="افتح في خرائط جوجل" data-en="Open in Google Maps">Open in Google Maps</x-t></a>
+      <div class="map">
+        <iframe title="Al-Qabas Private School location" src="https://www.google.com/maps?q=29.3300595,48.0150697&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><x-t data-ar="© مدرسة القبس الأهلية للبنين" data-en="© Al-Qabas Private School for Boys">© Al-Qabas Private School for Boys</x-t></div></footer>
+
+<script>
+let LANG='en';
+const T=(ar,en)=>LANG==='ar'?ar:en;
+const hooks=[];
+function setLang(l,save){
+  LANG=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('x-t').forEach(e=>{e.textContent=e.dataset[l]});
+  document.title=T('مدرسة القبس الأهلية للبنين','Al-Qabas Private School for Boys');
+  document.querySelectorAll('.brand img,.logo-card img').forEach(i=>{i.alt=T('شعار مدرسة القبس الأهلية','Al-Qabas Private School logo')});
+  const tg=document.querySelector('a[href*="t.me"]'),ig=document.querySelector('a[href*="instagram"]');
+  if(tg)tg.setAttribute('aria-label',T('تليجرام','Telegram'));if(ig)ig.setAttribute('aria-label',T('انستجرام','Instagram'));
+  const mp=document.querySelector('.map iframe');if(mp)mp.title=T('موقع مدرسة القبس الأهلية','Al-Qabas Private School location');
+  const b=document.getElementById('langBtn');b.textContent=l==='ar'?'English':'العربية';b.lang=l==='ar'?'en':'ar';
+  const f=document.getElementById('newsAdmin');f.nTitle.placeholder=T('عنوان الخبر','News title');f.nBody.placeholder=T('تفاصيل الخبر','News details');
+  if(save){try{localStorage.setItem('lang',l)}catch(e){}}
+  hooks.forEach(fn=>fn());
+}
+document.getElementById('langBtn').addEventListener('click',()=>setLang(LANG==='ar'?'en':'ar',true));
+
+/* News section: uses Claude's built-in database, so it only works when the page is hosted on claude.ai.
+   On any other host it shows "No news right now". */
+(async()=>{
+  const list=document.getElementById('newsList'),form=document.getElementById('newsAdmin');
+  let admin=false,docs=null,cur=null;
+  const msg=(ar,en)=>{cur=[ar,en];list.textContent='';const p=document.createElement('p');p.className='muted';p.textContent=T(ar,en);list.append(p)};
+  const wait=ms=>new Promise(r=>setTimeout(()=>r(null),ms));
+  let db=null,user=null;
+  const render=()=>{
+    form.querySelector('button').textContent=T('نشر الخبر','Post news');
+    if(docs===null){if(cur)msg(cur[0],cur[1]);return}
+    if(!docs.length){admin?msg('لا توجد أخبار بعد. أضف أول خبر من النموذج.','No news yet. Add the first item using the form.'):msg('لا توجد أخبار حاليًا.','No news right now.');return}
+    cur=null;list.textContent='';
+    docs.forEach(d=>{
+      const v=d.data()||{},a=document.createElement('article');a.className='news-item';
+      const h=document.createElement('h3');h.textContent=String(v.title||'');
+      const t=document.createElement('time');t.textContent=v.ts?new Date(v.ts).toLocaleDateString(LANG==='ar'?'ar-EG':'en-GB',{year:'numeric',month:'long',day:'numeric'}):'';
+      const b=document.createElement('p');b.textContent=String(v.body||'');
+      a.append(h,t,b);
+      if(admin){const x=document.createElement('button');x.className='del';x.type='button';x.textContent=T('حذف الخبر','Delete item');
+        x.onclick=async()=>{if(x.dataset.sure){try{await db.doc('news/'+d.id).delete()}catch(e){x.textContent=T('تعذّر الحذف','Could not delete')}}else{x.dataset.sure=1;x.textContent=T('اضغط مرة أخرى للتأكيد','Press again to confirm')}};
+        a.append(x)}
+      list.append(a);
+    });
+  };
+  hooks.push(render);
+  let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  setLang(saved==='ar'?'ar':'en',false);
+  msg('جارٍ تحميل الأخبار...','Loading news...');
+  try{
+    if(window.claude){[db,user]=await Promise.all([Promise.race([claude.use('db'),wait(10000)]),Promise.race([claude.use('user'),wait(10000)])]);}
+  }catch(e){}
+  if(!db){msg('لا توجد أخبار حاليًا.','No news right now.');return}
+  try{admin=!!(user&&await user.canEdit())}catch(e){}
+  form.hidden=!admin;
+  try{db.collection('news').orderBy('ts','desc').limit(30).onSnapshot(s=>{docs=s.docs;render()},()=>msg('تعذّر تحميل الأخبار.','Could not load the news.'))}catch(e){msg('تعذّر تحميل الأخبار.','Could not load the news.')}
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const title=form.nTitle.value.trim(),body=form.nBody.value.trim(),btn=form.querySelector('button');
+    if(!title||!body)return;
+    btn.disabled=true;
+    try{await db.collection('news').add({title,body,ts:Date.now()});form.reset()}catch(err){btn.textContent=T('تعذّر النشر، حاول مرة أخرى','Could not post, try again')}
+    btn.disabled=false;
+  });
+})();
+</script>
+</body>
+</html>
